@@ -141,6 +141,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.appendChild(script);
   }
 
+  // Keep the destination section, without passing query parameters to Analytics.
+  function trackLgtgClick(event) {
+    if (analyticsChoice !== "accepted" || typeof window.gtag !== "function") return;
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.protocol !== "https:" ||
+        !["luisgtechgroup.com", "www.luisgtechgroup.com"].includes(link.hostname)) return;
+
+    const section = /^#[a-z0-9-]{1,48}$/i.test(link.hash) ? link.hash : "";
+    const destination = link.pathname + section;
+    window.gtag("event", "click_lgtg", {
+      send_to: GA_ID,
+      link_domain: link.hostname,
+      link_url: link.origin + destination,
+      page_path: window.location.pathname,
+      lgtg_destination: destination,
+      transport_type: "beacon"
+    });
+  }
+
+  document.addEventListener("click", trackLgtgClick);
+  document.addEventListener("auxclick", trackLgtgClick);
+
   function trackWhatsAppClick() {
     if (analyticsChoice === "accepted" && typeof window.gtag === "function") {
       window.gtag("event", "click_whatsapp", {
