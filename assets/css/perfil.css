@@ -55,3 +55,5 @@
 .lg-photo{margin-bottom:20px}
 @media(max-width:900px){.priority-hero h1{font-size:min(13.7vw,6rem)}.priority-hero{padding:52px 0}.lg-panel h1{font-size:min(11vw,4rem)}}
 @media(max-width:440px){.hero-panel{padding:22px}.lg-path{gap:16px}.lg-path a{font-size:.68rem}.lg-spec{gap:10px}.pillar-card h3{margin-top:32px}.lg-panel h2{font-size:9vw}}
+
+.lg-story h1{font-size:clamp(2.15rem,5.6vw,5.4rem);overflow-wrap:anywhere}.lg-story .lg-row h2{margin:0;font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.13}.lg-story .lg-grid{margin-top:42px}.lg-service{padding:0 0 52px;color:var(--lg-acid)}.lg-story .lg-row{align-items:start}.lg-story .hero-panel p{margin-bottom:0}.lg-story .lg-links{gap:16px 32px}.lg-story .lg-grid>*{min-width:0}@media(max-width:930px){.lg-story .lg-grid{grid-template-columns:1fr}.lg-story .lg-row{grid-template-columns:1fr}.lg-story h1{font-size:clamp(2rem,8.5vw,4.3rem)}}
