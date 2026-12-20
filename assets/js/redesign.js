@@ -51,3 +51,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+function mountScrollTop() {
+  const button = document.createElement("button");
+  button.className = "scroll-top";
+  button.type = "button";
+  button.hidden = true;
+  button.title = "Volver arriba";
+  button.setAttribute("aria-label", button.title);
+  button.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';
+  button.addEventListener("click", () => {
+    const target = document.querySelector(".site-header .brand, main");
+    if (target) {
+      if (target.tagName === "MAIN") target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    }
+    window.scrollTo({top:0, behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  });
+  document.body.appendChild(button);
+  updateScrollTop();
+}
+function updateScrollTop() {
+  const button = document.querySelector(".scroll-top");
+  if (button) button.hidden = window.scrollY < 320;
+}
+window.addEventListener("scroll", updateScrollTop, {passive:true});
+window.addEventListener("pageshow", updateScrollTop);
+document.addEventListener("DOMContentLoaded", mountScrollTop);
