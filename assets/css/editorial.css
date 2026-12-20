@@ -1,0 +1,28 @@
+.he{--ink:#d5ff4f;--base:#101410;--copy:#c3cabc;padding:clamp(38px,5vw,76px) 0!important;text-align:left;border-bottom:1px solid #8794a333}
+.he a,.he strong{color:var(--ink);font-weight:650;text-decoration:none}
+.he a:hover{text-decoration:underline}
+.he :is(h1,h2,h3){color:#fafbf9!important;line-height:1.09!important;letter-spacing:-.04em!important;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
+.he h1{font-size:clamp(2.15rem,5.3vw,4.75rem)!important;margin:30px 0 16px;max-width:22ch}
+.he h2{font-size:clamp(1.95rem,3.8vw,3rem)!important;max-width:25ch}
+.he p{color:var(--copy);line-height:1.65;font-size:1.08rem;margin:14px 0 0}
+.he .he-intro{font-size:clamp(1.1rem,1.7vw,1.3rem);max-width:60ch}
+.he-head,.he-filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.he-head{justify-content:space-between}
+.he-filters{margin-top:32px;gap:9px}
+.he-filters button{background:transparent;color:var(--copy);border:1px solid #8997aa66;font-size:.94rem;font-family:inherit;font-weight:600;min-height:44px;padding:8px 17px;border-radius:28px;cursor:pointer}
+.he-filters button[aria-pressed=true]{background:var(--ink);color:#091117;border-color:transparent}
+.he-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.he .he-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.1vw,30px);border:1px solid #8897ab45;background:var(--base);border-radius:18px;text-decoration:none;font-weight:400}
+.he .he-card:is(:hover,:focus-visible){border-color:var(--ink);text-decoration:none}
+.he [hidden]{display:none!important}
+.he-tag{color:var(--ink);font-size:.77rem;letter-spacing:.11em;font-weight:700;text-transform:uppercase;display:block;margin-bottom:22px}
+.he .he-card :is(h2,h3){font-size:clamp(1.36rem,2vw,1.8rem)!important;line-height:1.17!important;letter-spacing:-.025em!important}
+.he-card p{font-size:1rem;margin-bottom:26px}
+.he-card strong{margin-top:auto}
+.he-read{max-width:720px;margin:auto}
+.he-read h1{font-size:clamp(2rem,4.4vw,3.6rem)!important;margin-top:0}
+.he-read .he-tag{margin-top:38px}
+.he-read h2{margin-top:42px;font-size:clamp(1.4rem,3vw,1.85rem)!important;max-width:none}
+.he-next{display:grid;gap:22px;margin-top:40px;padding-top:26px;border-top:1px solid #8997aa55}
+@media(max-width:820px){.he-grid{grid-template-columns:1fr}.he-card p{margin-bottom:18px}}
+@media(min-width:861px) and (max-width:1100px){.site-header .nav-links{gap:12px}.site-header .nav-links a{font-size:14px}.site-header .nav .logo{font-size:16px}}
