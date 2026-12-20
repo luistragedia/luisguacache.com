@@ -152,3 +152,22 @@ body{background:var(--lg-bg);color:var(--lg-ink)}
 }
 
 @media(prefers-reduced-motion:reduce){.pillar-card,.contact-links a{transition:none}}
+
+/* Volver arriba */
+.scroll-top {
+  position:fixed; z-index:40;
+  right:calc(20px + env(safe-area-inset-right,0px));
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  width:46px; height:46px; padding:0;
+  display:grid; place-items:center;
+  border-radius:50%; border:1px solid #d5ff4f;
+  background:#10140f; color:#d5ff4f;
+  box-shadow:0 4px 18px #0008; cursor:pointer;
+}
+.scroll-top[hidden],body:has(.cookie-banner,.nav-open) .scroll-top{display:none}
+.scroll-top:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(hover:hover){.scroll-top:hover{color:#090b09;background:#d5ff4f}}
+@media(max-width:720px){
+  .scroll-top{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .site-footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
